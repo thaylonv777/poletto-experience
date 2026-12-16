@@ -267,9 +267,34 @@ footer .base{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);d
 @media(max-width:900px){.hero{align-items:flex-end}.hero .conteudo{padding-top:52svh}}
 
 footer .credito{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#7A766F;opacity:.7;transition:opacity .4s}
-footer .credito img{height:15px;width:auto;filter:grayscale(1);transition:filter .4s}
+footer .credito img{height:19px;width:auto;display:block;transform:translateY(-3px);filter:grayscale(1);transition:filter .4s}
+footer .credito{line-height:1}
+footer .credito span{display:block;margin-right:-.24em}
 footer .credito:hover{opacity:1}
 footer .credito:hover img{filter:none}
+
+/* ajustes mobile */
+html,body{overflow-x:clip}
+.dica .mb{display:none}
+@media(max-width:900px){
+  .dica .dk{display:none}.dica .mb{display:inline}
+  nav .in{padding:16px 20px}
+  .marca .p1{font-size:21px}
+  .pilar{padding:38px 22px}
+  .pilar h3{margin:18px 0 8px}
+  .item{grid-template-columns:auto 1fr auto;gap:16px;padding:24px 0}
+  .item .mais{font-size:0;gap:0}
+  .item .mais svg{width:18px;height:18px}
+  .item .desc{grid-column:1/4;padding-left:34px}
+  .galeria .cab{flex-direction:column;align-items:flex-start;gap:14px}
+  .trilha{padding:0 20px;scroll-padding:0 20px}
+  .cartao img{height:min(92vw,420px);width:auto;max-width:none}
+  .cta .selo{width:150vw;opacity:.07}
+  .cta .acoes{flex-direction:column;align-items:center}
+  footer .in{flex-direction:column;align-items:flex-start;gap:26px}
+  footer .links{flex-wrap:wrap;gap:14px 22px}
+  footer .base{flex-direction:column;align-items:flex-start;gap:14px}
+}
 </style>
 </head>
 <body>
@@ -395,7 +420,7 @@ footer .credito:hover img{filter:none}
       <span class="rotulo" data-rv>Galeria</span>
       <h2 class="titulo" data-rv style="--d:.1s">Por dentro do <em>Poletto.</em></h2>
     </div>
-    <span class="dica" data-rv style="--d:.2s">Role para explorar</span>
+    <span class="dica" data-rv style="--d:.2s"><span class="dk">Role para explorar</span><span class="mb">Deslize →</span></span>
   </div>
   <div class="trilha-wrap">
     <div class="trilha-pin">
