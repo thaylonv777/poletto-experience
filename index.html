@@ -265,6 +265,11 @@ footer .base{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);d
 .hero .conteudo{padding-top:90px;padding-bottom:60px}
 @media(min-width:901px){.hero-img{width:56%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%)}}
 @media(max-width:900px){.hero{align-items:flex-end}.hero .conteudo{padding-top:52svh}}
+
+footer .credito{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#7A766F;opacity:.7;transition:opacity .4s}
+footer .credito img{height:15px;width:auto;filter:grayscale(1);transition:filter .4s}
+footer .credito:hover{opacity:1}
+footer .credito:hover img{filter:none}
 </style>
 </head>
 <body>
@@ -440,6 +445,7 @@ footer .base{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);d
     </div>
     <div class="base">
       <span>© 2026 Poletto Experience. Todos os direitos reservados.</span>
+      <a class="credito" href="https://www.instagram.com/assessoria_atrio_" target="_blank" rel="noopener" aria-label="Site desenvolvido por Átrio Assessoria"><span>Site por</span><img src="img/atrio.png" alt="Átrio" width="80" height="34"></a>
       <a href="https://www.instagram.com/polettoexperience/" target="_blank" rel="noopener">@polettoexperience</a>
     </div>
   </div>
