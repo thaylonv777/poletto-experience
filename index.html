@@ -295,6 +295,15 @@ html,body{overflow-x:clip}
   footer .links{flex-wrap:wrap;gap:14px 22px}
   footer .base{flex-direction:column;align-items:flex-start;gap:14px}
 }
+
+/* fundo da abertura: foto desfocada atrás do texto */
+.hero:before{content:"";position:absolute;inset:-40px;z-index:-3;background:url(img/interior-amplo.jpg) 30% 40%/cover no-repeat;filter:blur(20px) brightness(.6) saturate(.75);transform:scale(1.08)}
+@media(min-width:901px){
+  .hero:after{background:linear-gradient(90deg,rgba(14,14,14,.55) 0%,rgba(14,14,14,.5) 44%,rgba(14,14,14,.35) 56%,rgba(14,14,14,0) 70%),linear-gradient(180deg,rgba(14,14,14,.5) 0%,transparent 18%,transparent 80%,rgba(14,14,14,.65) 100%)}
+}
+.hero .conteudo h1,.hero .conteudo .tag{text-shadow:0 6px 40px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.3)}
+.hero .conteudo p{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+@media(max-width:900px){.hero:before{background-position:50% 60%}}
 </style>
 </head>
 <body>
