@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Poletto Experience · Salão de Beleza</title>
+<meta name="description" content="Mais do que um salão de beleza: uma experiência de cuidado, bem-estar e sofisticação. Agende seu horário no Poletto Experience.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Poletto Experience">
+<meta property="og:description" content="Beleza · Bem-estar · Exclusividade. Agende sua experiência.">
+<meta property="og:image" content="img/fachada-ampla.jpg">
+<meta name="theme-color" content="#0E0E0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0E0E'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23D8D0C8' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'LM Roman';src:url('fonts/lmroman.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'LM Roman';src:url('fonts/lmroman-i.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/poppins-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/poppins-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/poppins-500.woff2') format('woff2');font-weight:500;font-display:swap}
+:root{
+  --ivory:#F4F2EF; --ivory-2:#ECE9E4; --ink:#121212; --ink-soft:#2A2A2A;
+  --greige:#D8D0C8; --grey:#999999; --grey-l:#cccccc; --line:rgba(18,18,18,.12);
+  --serif:'LM Roman',Georgia,'Times New Roman',serif;
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(22px,5vw,72px); --max:1280px; --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.serif{font-family:var(--serif)}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+::selection{background:var(--greige);color:var(--ink)}
+
+/* ---------- preloader ---------- */
+#pre{position:fixed;inset:0;z-index:300;background:var(--ivory);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#pre.out{opacity:0;visibility:hidden}
+#pre svg{width:min(190px,44vw);overflow:visible}
+#pre .ring{stroke-dasharray:560;stroke-dashoffset:560;animation:draw 1.6s .15s var(--ease) forwards}
+#pre .pp{opacity:0;animation:fadeup 1s .7s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- barra de progresso ---------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:160}
+
+/* ---------- navegação ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:150;transition:background .45s,box-shadow .45s,transform .45s}
+nav .in{display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad);max-width:var(--max);margin:0 auto}
+nav.solida{background:rgba(244,242,239,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+nav.oculta{transform:translateY(-100%)}
+.marca{display:flex;flex-direction:column;line-height:1;color:var(--ink)}
+.marca .p1{font-family:var(--serif);font-size:24px;letter-spacing:.14em}
+.marca .p2{display:flex;align-items:center;gap:8px;margin-top:4px}
+.marca .p2 i{flex:1;height:1px;background:currentColor;opacity:.65}
+.marca .p2 span{font-size:7.5px;letter-spacing:.52em;font-weight:400;transform:translateY(.5px)}
+.menu{display:flex;gap:clamp(18px,3vw,38px);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.menu a{position:relative;padding:6px 0;opacity:.75;transition:opacity .3s}
+.menu a:hover{opacity:1}
+.menu a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.menu a:hover:after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 30px;border:1px solid var(--ink);border-radius:999px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--ink);background:transparent;position:relative;overflow:hidden;transition:color .45s var(--ease),border-color .45s}
+.btn:before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s var(--ease);border-radius:inherit}
+.btn span,.btn svg{position:relative;z-index:1}
+.btn:hover{color:var(--ivory)}
+.btn:hover:before{transform:none}
+.btn svg{width:15px;height:15px;transition:transform .45s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn.claro{border-color:rgba(244,242,239,.85);color:var(--ivory)}
+.btn.claro:before{background:var(--ivory)}
+.btn.claro:hover{color:var(--ink)}
+.btn.cheio{background:var(--ink);color:var(--ivory)}
+.btn.cheio:before{background:var(--greige)}
+.btn.cheio:hover{color:var(--ink);border-color:var(--greige)}
+nav .btn{padding:11px 22px}
+@media(max-width:900px){.menu{display:none}}
+
+/* ---------- reveal ---------- */
+[data-rv]{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
+[data-rv].on{opacity:1;transform:none;filter:none}
+.mask{overflow:hidden;display:block}
+.mask>span{display:block;transform:translateY(110%);transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.on .mask>span,.mask.on>span{transform:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--ivory);isolation:isolate;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:-2}
+.hero-img img{width:100%;height:116%;object-fit:cover;object-position:50% 38%;will-change:transform}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,14,.34),rgba(14,14,14,.06) 40%,rgba(14,14,14,.78) 88%)}
+.hero .conteudo{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(44px,7vh,84px)}
+.hero .tag{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;font-weight:400;opacity:.92}
+.hero .tag:before{content:"";width:34px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8.6vw,118px);line-height:1.02;letter-spacing:.005em;margin:20px 0 18px;max-width:13ch}
+.hero h1 em{font-style:italic;color:var(--greige)}
+.hero p{max-width:470px;font-size:clamp(14.5px,1.4vw,17px);font-weight:300;opacity:.92}
+.hero .acoes{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+.hero .rolar{position:absolute;right:var(--pad);bottom:clamp(44px,7vh,84px);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;opacity:.8}
+.hero .rolar i{width:1px;height:52px;background:linear-gradient(var(--ivory),transparent);animation:cair 2s var(--ease) infinite;transform-origin:top}
+@keyframes cair{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:900px){.hero .rolar{display:none}.hero-img img{object-position:62% 38%}}
+
+/* ---------- faixa ---------- */
+.faixa{background:var(--greige);color:var(--ink);overflow:hidden;padding:17px 0;border-block:1px solid rgba(18,18,18,.08)}
+.faixa .trilho{display:flex;width:max-content;will-change:transform}
+.faixa span{display:inline-flex;align-items:center;gap:30px;padding-right:30px;font-family:var(--serif);font-size:15px;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
+.faixa span:after{content:"·";font-size:22px}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding:clamp(90px,14vw,190px) 0}
+.rotulo{display:inline-flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.42em;text-transform:uppercase;font-weight:400;color:var(--ink);opacity:.62}
+.rotulo:before{content:"";width:34px;height:1px;background:currentColor}
+.manifesto .texto{margin-top:34px;font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.3vw,56px);line-height:1.22;letter-spacing:.002em;max-width:1080px}
+.manifesto .texto .w{color:rgba(18,18,18,.16);transition:color .45s ease}
+.manifesto .texto .w.on{color:var(--ink)}
+.manifesto .texto .w.destaque.on{font-style:italic;color:var(--grey)}
+.manifesto .assina{margin-top:44px;display:flex;align-items:center;gap:18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;opacity:.6}
+.manifesto .assina i{width:52px;height:1px;background:var(--ink)}
+
+/* ---------- pilares ---------- */
+.pilares{border-block:1px solid var(--line)}
+.pilares .grade{display:grid;grid-template-columns:repeat(3,1fr)}
+.pilar{padding:clamp(44px,5vw,76px) clamp(26px,3vw,52px);border-left:1px solid var(--line);position:relative;overflow:hidden;transition:background .5s}
+.pilar:first-child{border-left:0}
+.pilar:hover{background:var(--ivory-2)}
+.pilar .num{font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--grey)}
+.pilar h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.2vw,30px);margin:clamp(30px,4vw,64px) 0 12px;letter-spacing:.01em}
+.pilar p{font-size:14.5px;color:#55524E;max-width:30ch}
+.pilar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.pilar:hover:after{transform:scaleX(1)}
+@media(max-width:860px){.pilares .grade{grid-template-columns:1fr}.pilar{border-left:0;border-top:1px solid var(--line)}.pilar:first-child{border-top:0}}
+
+/* ---------- espaço ---------- */
+.espaco{padding:clamp(90px,13vw,180px) 0 clamp(70px,9vw,130px)}
+.espaco .topo{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:clamp(44px,6vw,80px)}
+h2.titulo{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.2vw,68px);line-height:1.08;letter-spacing:.004em;margin-top:26px}
+h2.titulo em{font-style:italic;color:var(--grey)}
+.espaco .topo p{max-width:380px;font-size:15px;color:#55524E}
+.editorial{display:grid;grid-template-columns:7fr 5fr;gap:clamp(18px,2.6vw,36px);align-items:start}
+.quadro{position:relative;overflow:hidden}
+.quadro .corte{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease);height:100%}
+.quadro.on .corte{clip-path:inset(0)}
+.quadro img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.6s var(--ease);will-change:transform}
+.quadro.on img{transform:scale(1.001)}
+.quadro .legenda{position:absolute;left:0;bottom:0;right:0;padding:70px 26px 22px;background:linear-gradient(transparent,rgba(14,14,14,.62));color:var(--ivory);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;opacity:0;transition:opacity .6s}
+.quadro:hover .legenda{opacity:1}
+.ed-a{aspect-ratio:4/5}
+.col-b{display:grid;gap:clamp(18px,2.6vw,36px)}
+.ed-b{aspect-ratio:4/3}
+.ed-c{aspect-ratio:4/4.6;width:82%;justify-self:end}
+.espaco .nota{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:7fr 5fr;gap:30px;align-items:center}
+.espaco .nota .fr{font-family:var(--serif);font-size:clamp(21px,2.5vw,32px);line-height:1.35}
+.espaco .nota .fr em{font-style:italic;color:var(--grey)}
+@media(max-width:860px){.editorial{grid-template-columns:1fr}.ed-c{width:100%}.espaco .nota{grid-template-columns:1fr}}
+
+/* ---------- serviços ---------- */
+.servicos{background:var(--ink);color:var(--ivory);padding:clamp(90px,13vw,180px) 0}
+.servicos .rotulo{color:var(--ivory);opacity:.55}
+.servicos h2.titulo em{color:var(--greige)}
+.lista{margin-top:clamp(40px,6vw,76px);border-top:1px solid rgba(244,242,239,.16)}
+.item{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,3vw,44px);padding:clamp(26px,3.6vw,44px) 4px;border-bottom:1px solid rgba(244,242,239,.16);cursor:pointer;transition:padding-left .5s var(--ease)}
+.item:hover{padding-left:clamp(10px,1.6vw,22px)}
+.item .idx{font-family:var(--serif);font-size:14px;letter-spacing:.18em;color:var(--grey)}
+.item h3{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3.6vw,46px);letter-spacing:.006em;transition:color .4s}
+.item:hover h3{color:var(--greige)}
+.item .mais{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.55;transition:opacity .4s}
+.item:hover .mais{opacity:1}
+.item .mais svg{width:16px;height:16px;transition:transform .5s var(--ease)}
+.item:hover .mais svg{transform:translateX(6px)}
+.item .desc{grid-column:2/4;max-width:560px;font-size:14.5px;color:rgba(244,242,239,.68);overflow:hidden;max-height:0;opacity:0;transition:max-height .6s var(--ease),opacity .6s,margin .6s}
+.item.aberto .desc{max-height:140px;opacity:1;margin-top:10px}
+#foco{position:fixed;z-index:140;width:min(330px,24vw);aspect-ratio:3/4;pointer-events:none;overflow:hidden;opacity:0;transform:scale(.94);transition:opacity .35s,transform .35s;will-change:left,top}
+#foco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+#foco img.on{opacity:1}
+@media(hover:none),(max-width:900px){#foco{display:none}}
+
+/* ---------- galeria ---------- */
+.galeria{padding:clamp(90px,13vw,170px) 0 0}
+.galeria .cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(36px,5vw,64px)}
+.galeria .dica{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.5}
+.trilha-pin{position:relative}
+.trilha{display:flex;gap:clamp(16px,2.2vw,30px);padding:0 var(--pad);will-change:transform}
+.cartao{flex:0 0 auto;overflow:hidden}
+.cartao img{height:clamp(320px,52vh,520px);width:auto;transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.cartao:hover img{transform:scale(1.001)}
+.cartao figcaption{margin-top:12px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.55}
+@media(min-width:901px){
+  .trilha-wrap{height:260vh}
+  .trilha-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+}
+@media(max-width:900px){
+  .trilha{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+  .cartao{scroll-snap-align:center}
+  .cartao img{height:min(60vw,420px)}
+}
+
+/* ---------- cta ---------- */
+.cta{position:relative;margin-top:clamp(90px,13vw,170px);background:var(--ink);color:var(--ivory);text-align:center;padding:clamp(100px,15vw,210px) var(--pad);overflow:hidden;isolation:isolate}
+.cta .selo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,120vw);opacity:.14;z-index:-1;animation:gira 46s linear infinite}
+@keyframes gira{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6.6vw,92px);line-height:1.05;max-width:16ch;margin:26px auto 18px}
+.cta h2 em{font-style:italic;color:var(--greige)}
+.cta p{max-width:460px;margin:0 auto 40px;color:rgba(244,242,239,.78);font-size:15.5px}
+.cta .rotulo{color:var(--ivory);opacity:.55;justify-content:center}
+.cta .acoes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- rodapé ---------- */
+footer{padding:clamp(48px,7vw,80px) 0 40px;background:var(--ivory)}
+footer .in{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+footer .marca .p1{font-size:30px}
+footer .links{display:flex;gap:26px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+footer .links a{opacity:.6;transition:opacity .3s}
+footer .links a:hover{opacity:1}
+footer .base{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#7A766F}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-rv],.mask>span{opacity:1;transform:none;filter:none}
+  .quadro{clip-path:none}.quadro img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<div id="pre" aria-hidden="true">
+  <svg viewBox="0 0 200 200" fill="none">
+    <circle class="ring" cx="100" cy="100" r="88" stroke="#121212" stroke-width="1.1"/>
+    <text class="pp" x="100" y="132" text-anchor="middle" font-family="LM Roman,Georgia,serif" font-size="96" fill="#121212">P</text>
+  </svg>
+</div>
+
+<nav id="nav">
+  <div class="in">
+    <a href="#inicio" class="marca" aria-label="Poletto Experience">
+      <span class="p1">POLETTO</span>
+      <span class="p2"><i></i><span>EXPERIENCE</span></span>
+    </a>
+    <div class="menu">
+      <a href="#manifesto">A Marca</a>
+      <a href="#espaco">O Espaço</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#agendar">Contato</a>
+    </div>
+    <a class="btn" href="#agendar"><span>Agendar</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-img" id="heroImg">
+    <picture>
+      <source media="(max-width:900px)" srcset="img/entrada.jpg">
+      <img src="img/fachada-ampla.jpg" alt="Fachada do salão Poletto Experience" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="conteudo">
+    <span class="tag mask"><span>Beleza · Bem-estar · Exclusividade</span></span>
+    <h1><span class="mask" style="--d:.1s"><span>Mais do que</span></span>
+        <span class="mask" style="--d:.2s"><span>um salão.</span></span>
+        <span class="mask" style="--d:.3s"><span><em>Uma experiência.</em></span></span></h1>
+    <p data-rv style="--d:.55s">Cuidado, bem-estar e valorização pessoal em cada atendimento — num espaço pensado para você se sentir especial desde o primeiro contato.</p>
+    <div class="acoes" data-rv style="--d:.7s">
+      <a class="btn claro" href="#agendar"><span>Agendar horário</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      <a class="btn claro" href="#espaco"><span>Conhecer o espaço</span></a>
+    </div>
+  </div>
+  <div class="rolar"><span>Role</span><i></i></div>
+</header>
+
+<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <span class="rotulo" data-rv>A marca</span>
+    <p class="texto" id="palavras" data-frase="Mais do que um salão de beleza, o Poletto Experience nasce para transformar *cada atendimento* em um momento de cuidado, bem-estar e valorização pessoal — com *acolhimento, confiança e sofisticação* em cada detalhe."></p>
+    <div class="assina" data-rv><i></i><span>Poletto Experience</span></div>
+  </div>
+</section>
+
+<section class="pilares">
+  <div class="grade">
+    <div class="pilar" data-rv><span class="num">— 01</span><h3>Acolhimento</h3><p>Um ambiente onde você se sente especial desde o primeiro contato.</p></div>
+    <div class="pilar" data-rv style="--d:.12s"><span class="num">— 02</span><h3>Confiança</h3><p>Profissionais dedicados à excelência, atentos a cada detalhe do seu momento.</p></div>
+    <div class="pilar" data-rv style="--d:.24s"><span class="num">— 03</span><h3>Sofisticação</h3><p>Estética limpa e atemporal, para quem valoriza qualidade e atendimento diferenciado.</p></div>
+  </div>
+</section>
+
+<section class="espaco" id="espaco">
+  <div class="wrap">
+    <div class="topo">
+      <div>
+        <span class="rotulo" data-rv>O espaço</span>
+        <h2 class="titulo" data-rv style="--d:.1s">Um ambiente pensado<br>em <em>cada detalhe.</em></h2>
+      </div>
+      <p data-rv style="--d:.2s">Do café à poltrona, tudo no Poletto Experience foi desenhado para transmitir conforto, refinamento e atenção aos detalhes.</p>
+    </div>
+    <div class="editorial">
+      <figure class="quadro ed-a" data-wipe><div class="corte"><img src="img/interior-amplo.jpg" alt="Interior do salão com poltronas e prateleira de produtos" loading="lazy"></div><figcaption class="legenda">Salão principal</figcaption></figure>
+      <div class="col-b">
+        <figure class="quadro ed-b" data-wipe style="--d:.15s"><div class="corte"><img src="img/interior-recepcao.jpg" alt="Lounge de espera com parede 3D" loading="lazy"></div><figcaption class="legenda">Lounge</figcaption></figure>
+        <figure class="quadro ed-c" data-wipe style="--d:.3s"><div class="corte"><img src="img/lavatorio.jpg" alt="Espaço de lavatórios" loading="lazy"></div><figcaption class="legenda">Lavatórios</figcaption></figure>
+      </div>
+    </div>
+    <div class="nota">
+      <p class="fr" data-rv>“Cada detalhe foi pensado para criar um ambiente onde o cliente se sente <em>especial</em> desde o primeiro contato.”</p>
+      <div data-rv style="--d:.15s"><a class="btn" href="#agendar"><span>Viver essa experiência</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <span class="rotulo" data-rv>Serviços</span>
+    <h2 class="titulo" data-rv style="--d:.1s">O cuidado que o seu<br>momento <em>merece.</em></h2>
+    <div class="lista" data-rv style="--d:.2s">
+      <div class="item" data-img="img/cadeira-espelhos.jpg">
+        <span class="idx">01</span><h3>Cortes &amp; Styling</h3>
+        <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        <p class="desc">Cortes femininos e masculinos, escova, penteados e finalização — com olhar técnico e personalizado para o seu estilo.</p>
+      </div>
+      <div class="item" data-img="img/bancada.jpg">
+        <span class="idx">02</span><h3>Coloração &amp; Mechas</h3>
+        <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        <p class="desc">Coloração, mechas, loiros e correção de cor com produtos profissionais e cuidado com a saúde dos fios.</p>
+      </div>
+      <div class="item" data-img="img/lavatorio.jpg">
+        <span class="idx">03</span><h3>Tratamentos Capilares</h3>
+        <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        <p class="desc">Terapias capilares, reconstrução, hidratação profunda e alisamentos — protocolos sob medida para cada tipo de cabelo.</p>
+      </div>
+      <div class="item" data-img="img/interior-recepcao.jpg">
+        <span class="idx">04</span><h3>Experiência Poletto</h3>
+        <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+        <p class="desc">Produções completas para ocasiões especiais e o atendimento exclusivo que transforma a visita ao salão em um ritual de bem-estar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="foco" aria-hidden="true"></div>
+
+<section class="galeria">
+  <div class="wrap cab">
+    <div>
+      <span class="rotulo" data-rv>Galeria</span>
+      <h2 class="titulo" data-rv style="--d:.1s">Por dentro do <em>Poletto.</em></h2>
+    </div>
+    <span class="dica" data-rv style="--d:.2s">Role para explorar</span>
+  </div>
+  <div class="trilha-wrap">
+    <div class="trilha-pin">
+      <div class="trilha" id="trilha">
+        <figure class="cartao"><img src="img/fachada-lateral.jpg" alt="Fachada do salão" loading="lazy"><figcaption>Fachada</figcaption></figure>
+        <figure class="cartao"><img src="img/interior-recepcao.jpg" alt="Lounge de espera" loading="lazy"><figcaption>Lounge</figcaption></figure>
+        <figure class="cartao"><img src="img/cadeira-espelhos.jpg" alt="Estações de atendimento" loading="lazy"><figcaption>Atendimento</figcaption></figure>
+        <figure class="cartao"><img src="img/sala-mezanino.jpg" alt="Sala de tratamentos" loading="lazy"><figcaption>Tratamentos</figcaption></figure>
+        <figure class="cartao"><img src="img/bancada.jpg" alt="Bancadas e espelhos" loading="lazy"><figcaption>Styling</figcaption></figure>
+        <figure class="cartao"><img src="img/entrada.jpg" alt="Entrada do salão" loading="lazy"><figcaption>Entrada</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="agendar">
+  <svg class="selo" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <defs><path id="arco" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"/></defs>
+    <circle cx="100" cy="100" r="58" stroke="#F4F2EF" stroke-width=".8"/>
+    <text font-family="Poppins,sans-serif" font-size="10.5" letter-spacing="6" fill="#F4F2EF"><textPath href="#arco">POLETTO EXPERIENCE · POLETTO EXPERIENCE ·</textPath></text>
+  </svg>
+  <span class="rotulo" data-rv>Agendamento</span>
+  <h2 data-rv style="--d:.1s">Agende sua <em>experiência.</em></h2>
+  <p data-rv style="--d:.2s">Fale com a nossa equipe e reserve o seu horário. Será um prazer receber você.</p>
+  <div class="acoes" data-rv style="--d:.3s">
+    <a class="btn claro" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener"><span>Agendar pelo WhatsApp</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="in">
+      <a href="#inicio" class="marca" aria-label="Poletto Experience">
+        <span class="p1">POLETTO</span>
+        <span class="p2"><i></i><span>EXPERIENCE</span></span>
+      </a>
+      <div class="links">
+        <a href="#manifesto">A Marca</a>
+        <a href="#espaco">O Espaço</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#agendar">Contato</a>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 Poletto Experience. Todos os direitos reservados.</span>
+      <span>Beleza · Bem-estar · Exclusividade</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
+var reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var vh=innerHeight;addEventListener('resize',function(){vh=innerHeight;medir()});
+
+/* preloader */
+var pre=$('#pre');
+function abrir(){if(!pre.classList.contains('out')){pre.classList.add('out');document.body.classList.add('pronta');$$('.hero .mask').forEach(function(m){m.classList.add('on')});$$('.hero [data-rv]').forEach(function(e){e.classList.add('on')})}}
+addEventListener('load',function(){setTimeout(abrir,reduz?0:1400)});
+setTimeout(abrir,3200);
+
+/* faixa */
+(function(){var t=$('#trilho'),h='';for(var i=0;i<10;i++)h+='<span>Beleza · Bem-estar · Exclusividade</span>';t.innerHTML=h})();
+
+/* manifesto: palavras */
+var cx=$('#palavras'),ws=[];
+cx.getAttribute('data-frase').split(' ').forEach(function(p){
+  var k=p.indexOf('*')>-1;var sp=document.createElement('span');
+  sp.className='w'+(k?' destaque':'');sp.textContent=p.replace(/\*/g,'')+' ';cx.appendChild(sp);ws.push(sp);
+});
+var abreDest=false;
+cx.parentNode&&(function(){var dentro=false;ws.forEach(function(w){if(w.className.indexOf('destaque')>-1&&!dentro){dentro=true}})})();
+/* marca sequências entre asteriscos */
+(function(){var on=false;cx.getAttribute('data-frase').split(' ').forEach(function(p,i){
+  var a=(p.match(/\*/g)||[]).length;
+  if(a===1&&!on){on=true;ws[i].classList.add('destaque')}
+  else if(a===1&&on){ws[i].classList.add('destaque');on=false}
+  else if(a===2){ws[i].classList.add('destaque')}
+  else if(on){ws[i].classList.add('destaque')}
+})})();
+
+/* observador */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.16,rootMargin:'0px 0px -6% 0px'});
+$$('[data-rv],[data-wipe],.mask').forEach(function(e){io.observe(e)});
+
+/* serviços: imagem flutuante + acordeão */
+var foco=$('#foco'),fimg={},atual=null;
+$$('.item').forEach(function(it){
+  var src=it.getAttribute('data-img');
+  var im=document.createElement('img');im.src=src;foco.appendChild(im);fimg[src]=im;
+  it.addEventListener('mouseenter',function(){atual=src;Object.keys(fimg).forEach(function(k){fimg[k].classList.toggle('on',k===src)});foco.style.opacity=1;foco.style.transform='scale(1)'});
+  it.addEventListener('mouseleave',function(){atual=null;foco.style.opacity=0;foco.style.transform='scale(.94)'});
+  it.addEventListener('click',function(){var ja=it.classList.contains('aberto');$$('.item').forEach(function(o){o.classList.remove('aberto')});if(!ja)it.classList.add('aberto')});
+});
+var fx=0,fy=0,tx=0,ty=0;
+addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY},{passive:true});
+(function segue(){fx+=(tx-fx)*.12;fy+=(ty-fy)*.12;if(foco){foco.style.left=(fx+26)+'px';foco.style.top=(fy-170)+'px'}requestAnimationFrame(segue)})();
+
+/* medidas */
+var heroI=$('#heroImg img'),nav=$('#nav'),prog=$('#prog');
+var gw=$('.trilha-wrap'),gp=$('.trilha-pin'),tr=$('#trilha'),gTop=0,gH=0,gMax=0;
+function medir(){if(innerWidth>900&&gw){gTop=gw.offsetTop;gH=gw.offsetHeight-vh;gMax=Math.max(0,tr.scrollWidth-innerWidth+parseFloat(getComputedStyle(tr).paddingLeft)*0)}else{gMax=0;tr.style.transform=''}}
+addEventListener('load',function(){medir();setTimeout(medir,500)});medir();
+
+/* laço de rolagem */
+var yAnt=scrollY,trilho=$('#trilho'),bx=0;
+(function laco(){
+  var y=scrollY,dy=y-yAnt;yAnt=y;
+  prog.style.transform='scaleX('+(y/Math.max(1,document.documentElement.scrollHeight-vh))+')';
+  nav.classList.toggle('solida',y>50);
+  if(!reduz&&heroI&&y<vh*1.2)heroI.style.transform='translate3d(0,'+y*.16+'px,0)';
+  bx-=(.5+Math.min(Math.abs(dy),30)*.22);if(trilho.firstChild){var w=trilho.scrollWidth/ (trilho.children.length) * (trilho.children.length/2);if(-bx>trilho.scrollWidth/2)bx+=trilho.scrollWidth/2;trilho.style.transform='translate3d('+bx+'px,0,0)'}
+  var r=cx.getBoundingClientRect(),pr=Math.max(0,Math.min(1,(vh*.86-r.top)/(r.height+vh*.4)));
+  var n=Math.floor(pr*ws.length*1.12);
+  ws.forEach(function(w,i){var q=i<n;if(q!==w._q){w._q=q;w.classList.toggle('on',q)}});
+  if(gMax>0){var p=Math.max(0,Math.min(1,(y-gTop)/gH));tr.style.transform='translate3d('+(-p*gMax)+'px,0,0)'}
+  requestAnimationFrame(laco);
+})();
+
+/* âncoras suaves */
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var al=a.getAttribute('href');if(al.length<2)return;var t=$(al);if(!t)return;e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:reduz?'auto':'smooth'})})});
+})();
+</script>
+</body>
+</html>
