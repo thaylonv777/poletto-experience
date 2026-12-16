@@ -242,6 +242,29 @@ footer .base{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);d
   .hero:after{background:linear-gradient(180deg,rgba(14,14,14,.45) 0%,transparent 16%,transparent 34%,rgba(14,14,14,.85) 52%,#0E0E0E 62%)}
   .hero .conteudo{padding-top:52svh}
 }
+
+/* refinamento minimalista */
+.hero .conteudo h1{font-size:clamp(36px,4.3vw,64px);line-height:1.12;max-width:none;margin:26px 0 22px;text-shadow:none}
+.hero .conteudo h1 em{color:var(--greige)}
+.hero .conteudo p{font-size:15px;max-width:380px;color:rgba(244,242,239,.72)}
+.hero .acoes{gap:30px;margin-top:40px}
+.link-sutil{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,242,239,.75);padding-bottom:6px;border-bottom:1px solid rgba(244,242,239,.35);transition:color .3s,border-color .3s}
+.link-sutil:hover{color:var(--ivory);border-color:var(--ivory)}
+.hero-img{width:50%}
+.hero-img img{object-position:50% 58%}
+.hero:after{background:linear-gradient(90deg,#0E0E0E 0%,#0E0E0E 44%,rgba(14,14,14,.7) 52%,rgba(14,14,14,.25) 60%,rgba(14,14,14,0) 70%),linear-gradient(180deg,rgba(14,14,14,.5) 0%,transparent 16%,transparent 82%,rgba(14,14,14,.6) 100%)}
+.hero .rolar{display:none}
+@media(max-width:900px){
+  .hero-img{width:100%}
+  .hero-img img{object-position:50% 30%}
+  .hero:after{background:linear-gradient(180deg,rgba(14,14,14,.45) 0%,transparent 16%,transparent 34%,rgba(14,14,14,.85) 52%,#0E0E0E 62%)}
+  .hero .conteudo h1{font-size:clamp(32px,9vw,42px)}
+}
+
+.hero{align-items:center}
+.hero .conteudo{padding-top:90px;padding-bottom:60px}
+@media(min-width:901px){.hero-img{width:56%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%)}}
+@media(max-width:900px){.hero{align-items:flex-end}.hero .conteudo{padding-top:52svh}}
 </style>
 </head>
 <body>
@@ -279,13 +302,12 @@ footer .base{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);d
   </div>
   <div class="conteudo">
     <span class="tag mask"><span>Beleza · Bem-estar · Exclusividade</span></span>
-    <h1><span class="mask" style="--d:.1s"><span>Mais do que</span></span>
-        <span class="mask" style="--d:.2s"><span>um salão.</span></span>
-        <span class="mask" style="--d:.3s"><span><em>Uma experiência.</em></span></span></h1>
+    <h1><span class="mask" style="--d:.1s"><span>Mais do que um salão.</span></span>
+        <span class="mask" style="--d:.25s"><span><em>Uma experiência.</em></span></span></h1>
     <p data-rv style="--d:.55s">Cuidado, bem-estar e valorização pessoal em cada atendimento — num espaço pensado para você se sentir especial desde o primeiro contato.</p>
     <div class="acoes" data-rv style="--d:.7s">
       <a class="btn claro" href="#agendar"><span>Agendar horário</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-      <a class="btn claro" href="#espaco"><span>Conhecer o espaço</span></a>
+      <a class="link-sutil" href="#espaco">Conhecer o espaço</a>
     </div>
   </div>
   <div class="rolar"><span>Role</span><i></i></div>
