@@ -11,7 +11,11 @@
 <meta property="og:image" content="img/fachada-ampla.jpg">
 <meta name="theme-color" content="#0E0E0E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0E0E'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23D8D0C8' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" type="image/webp" href="img/fachada-frontal.webp" imagesrcset="img/fachada-frontal-800.webp 800w, img/fachada-frontal.webp 1300w" imagesizes="(max-width:900px) 100vw, 50vw">
+<link rel="preload" href="fonts/lmroman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-300.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+picture{display:contents}
 @font-face{font-family:'LM Roman';src:url('fonts/lmroman.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'LM Roman';src:url('fonts/lmroman-i.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'Poppins';src:url('fonts/poppins-300.woff2') format('woff2');font-weight:300;font-display:swap}
@@ -297,7 +301,7 @@ html,body{overflow-x:clip}
 }
 
 /* fundo da abertura: foto desfocada atrás do texto */
-.hero:before{content:"";position:absolute;inset:-40px;z-index:-3;background:url(img/interior-amplo.jpg) 30% 40%/cover no-repeat;filter:blur(20px) brightness(.6) saturate(.75);transform:scale(1.08)}
+.hero:before{content:"";position:absolute;inset:-40px;z-index:-3;background:url(img/interior-amplo-800.webp) 30% 40%/cover no-repeat;filter:blur(20px) brightness(.6) saturate(.75);transform:scale(1.08)}
 @media(min-width:901px){
   .hero:after{background:linear-gradient(90deg,rgba(14,14,14,.55) 0%,rgba(14,14,14,.5) 44%,rgba(14,14,14,.35) 56%,rgba(14,14,14,0) 70%),linear-gradient(180deg,rgba(14,14,14,.5) 0%,transparent 18%,transparent 80%,rgba(14,14,14,.65) 100%)}
 }
@@ -369,9 +373,7 @@ html,body{overflow-x:clip}
 
 <header class="hero" id="inicio">
   <div class="hero-img" id="heroImg">
-    <picture>
-      <img src="img/fachada-frontal.jpg" alt="Fachada do Poletto Experience" fetchpriority="high">
-    </picture>
+    <picture><source type="image/webp" srcset="img/fachada-frontal-800.webp 800w, img/fachada-frontal.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img src="img/fachada-frontal.jpg" alt="Fachada do Poletto Experience" fetchpriority="high"></picture>
   </div>
   <div class="conteudo">
     <span class="tag mask"><span>Beleza · Bem-estar · Exclusividade</span></span>
@@ -414,10 +416,10 @@ html,body{overflow-x:clip}
       <p data-rv style="--d:.2s">Do café à poltrona, tudo no Poletto Experience foi desenhado para transmitir conforto, refinamento e atenção aos detalhes.</p>
     </div>
     <div class="editorial">
-      <figure class="quadro ed-a" data-wipe><div class="corte"><img src="img/interior-amplo.jpg" alt="Interior do salão com poltronas e prateleira de produtos" loading="lazy"></div><figcaption class="legenda">Ambiente interno</figcaption></figure>
+      <figure class="quadro ed-a" data-wipe><div class="corte"><picture><source type="image/webp" srcset="img/interior-amplo-800.webp 800w, img/interior-amplo.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/interior-amplo.jpg" alt="Interior do salão com poltronas e prateleira de produtos" loading="lazy"></picture></div><figcaption class="legenda">Ambiente interno</figcaption></figure>
       <div class="col-b">
-        <figure class="quadro ed-b" data-wipe style="--d:.15s"><div class="corte"><img src="img/interior-recepcao.jpg" alt="Ambiente interno com poltrona e parede 3D" loading="lazy"></div><figcaption class="legenda">Ambiente interno</figcaption></figure>
-        <figure class="quadro ed-c" data-wipe style="--d:.3s"><div class="corte"><img src="img/lavatorio.jpg" alt="Espaço de lavatórios" loading="lazy"></div><figcaption class="legenda">Lavatório</figcaption></figure>
+        <figure class="quadro ed-b" data-wipe style="--d:.15s"><div class="corte"><picture><source type="image/webp" srcset="img/interior-recepcao-800.webp 800w, img/interior-recepcao.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/interior-recepcao.jpg" alt="Ambiente interno com poltrona e parede 3D" loading="lazy"></picture></div><figcaption class="legenda">Ambiente interno</figcaption></figure>
+        <figure class="quadro ed-c" data-wipe style="--d:.3s"><div class="corte"><picture><source type="image/webp" srcset="img/lavatorio-800.webp 800w, img/lavatorio.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/lavatorio.jpg" alt="Espaço de lavatórios" loading="lazy"></picture></div><figcaption class="legenda">Lavatório</figcaption></figure>
       </div>
     </div>
     <div class="nota">
@@ -432,22 +434,22 @@ html,body{overflow-x:clip}
     <span class="rotulo" data-rv>Serviços</span>
     <h2 class="titulo" data-rv style="--d:.1s">O cuidado que o seu<br>momento <em>merece.</em></h2>
     <div class="lista" data-rv style="--d:.2s">
-      <div class="item" data-img="img/cadeira-espelhos.jpg">
+      <div class="item" data-img="img/res-corte-bob.webp">
         <span class="idx">01</span><h3>Cortes &amp; Styling</h3>
         <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         <p class="desc">Cortes femininos e masculinos, escova, penteados e finalização — com olhar técnico e personalizado para o seu estilo.</p>
       </div>
-      <div class="item" data-img="img/bancada.jpg">
+      <div class="item" data-img="img/res-acobreado.webp">
         <span class="idx">02</span><h3>Coloração &amp; Mechas</h3>
         <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         <p class="desc">Coloração, mechas, loiros e correção de cor com produtos profissionais e cuidado com a saúde dos fios.</p>
       </div>
-      <div class="item" data-img="img/lavatorio.jpg">
+      <div class="item" data-img="img/res-ondas-mel.webp">
         <span class="idx">03</span><h3>Tratamentos Capilares</h3>
         <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         <p class="desc">Terapias capilares, reconstrução, hidratação profunda e alisamentos — protocolos sob medida para cada tipo de cabelo.</p>
       </div>
-      <div class="item" data-img="img/interior-recepcao.jpg">
+      <div class="item" data-img="img/res-iluminado.webp">
         <span class="idx">04</span><h3>Experiência Poletto</h3>
         <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
         <p class="desc">Produções completas para ocasiões especiais e o atendimento exclusivo que transforma a visita ao salão em um ritual de bem-estar.</p>
@@ -467,13 +469,13 @@ html,body{overflow-x:clip}
       </div>
       <p data-rv style="--d:.2s">Cortes, cores e mechas feitos aqui. Cada resultado pensado para valorizar quem você é.</p>
     </div>
-    <div class="res-grade"><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><img src="img/res-iluminado.jpg" alt="Iluminado — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Iluminado</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><img src="img/res-acobreado.jpg" alt="Ruivo — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Ruivo</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><img src="img/res-caramelo.jpg" alt="Mechas caramelo — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Mechas caramelo</figcaption></figure><figure class="res" data-rv style="--d:0.24s"><div class="res-im"><img src="img/res-corte-bob.jpg" alt="Corte — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Corte</figcaption></figure><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><img src="img/res-loiro.jpg" alt="Loiro — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Loiro</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><img src="img/res-ondas-mel.jpg" alt="Mechas mel — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Mechas mel</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><img src="img/res-morena-iluminada.jpg" alt="Morena iluminada — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Morena iluminada</figcaption></figure></div>
+    <div class="res-grade"><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-iluminado-800.webp 800w, img/res-iluminado.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-iluminado.jpg" alt="Iluminado — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Iluminado</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-acobreado-800.webp 800w, img/res-acobreado.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-acobreado.jpg" alt="Ruivo — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Ruivo</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-caramelo-800.webp 800w, img/res-caramelo.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-caramelo.jpg" alt="Mechas caramelo — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Mechas caramelo</figcaption></figure><figure class="res" data-rv style="--d:0.24s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-corte-bob-800.webp 800w, img/res-corte-bob.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-corte-bob.jpg" alt="Corte — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Corte</figcaption></figure><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-loiro-800.webp 800w, img/res-loiro.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-loiro.jpg" alt="Loiro — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Loiro</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-ondas-mel-800.webp 800w, img/res-ondas-mel.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-ondas-mel.jpg" alt="Mechas mel — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Mechas mel</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-morena-iluminada-800.webp 800w, img/res-morena-iluminada.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-morena-iluminada.jpg" alt="Morena iluminada — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Morena iluminada</figcaption></figure></div>
   </div>
 </section>
 
 <section class="equipe" id="equipe">
   <div class="wrap eq-in">
-    <figure class="eq-foto" data-suave><div class="corte"><img src="img/equipe.jpg" alt="Equipe Poletto Experience" loading="lazy" width="1400" height="1400"></div></figure>
+    <figure class="eq-foto" data-suave><div class="corte"><picture><source type="image/webp" srcset="img/equipe-800.webp 800w, img/equipe.webp 1400w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/equipe.jpg" alt="Equipe Poletto Experience" loading="lazy" width="1400" height="1400"></picture></div></figure>
     <div class="eq-txt">
       <span class="rotulo" data-rv>Nossa equipe</span>
       <h2 class="titulo" data-rv style="--d:.1s">Pessoas que fazem <em>a experiência.</em></h2>
@@ -494,14 +496,14 @@ html,body{overflow-x:clip}
   <div class="trilha-wrap">
     <div class="trilha-pin">
       <div class="trilha" id="trilha">
-        <figure class="cartao"><img src="img/fachada-lateral.jpg" alt="Fachada do Poletto Experience" loading="lazy"><figcaption>Fachada</figcaption></figure>
-        <figure class="cartao"><img src="img/entrada.jpg" alt="Entrada e recepção" loading="lazy"><figcaption>Entrada &amp; Recepção</figcaption></figure>
-        <figure class="cartao"><img src="img/interior-amplo.jpg" alt="Ambiente interno" loading="lazy"><figcaption>Ambiente interno</figcaption></figure>
-        <figure class="cartao"><img src="img/interior-recepcao.jpg" alt="Ambiente interno" loading="lazy"><figcaption>Ambiente interno</figcaption></figure>
-        <figure class="cartao"><img src="img/cadeira-espelhos.jpg" alt="Espaço de trabalho" loading="lazy"><figcaption>Espaço de trabalho</figcaption></figure>
-        <figure class="cartao"><img src="img/bancada.jpg" alt="Espaço de trabalho" loading="lazy"><figcaption>Espaço de trabalho</figcaption></figure>
-        <figure class="cartao"><img src="img/sala-mezanino.jpg" alt="Espaço de trabalho" loading="lazy"><figcaption>Espaço de trabalho</figcaption></figure>
-        <figure class="cartao"><img src="img/lavatorio.jpg" alt="Lavatório" loading="lazy"><figcaption>Lavatório</figcaption></figure>
+        <figure class="cartao"><picture><source type="image/webp" srcset="img/fachada-lateral-800.webp 800w, img/fachada-lateral.webp 1600w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/fachada-lateral.jpg" alt="Fachada do Poletto Experience" loading="lazy"></picture><figcaption>Fachada</figcaption></figure>
+        <figure class="cartao"><picture><source type="image/webp" srcset="img/entrada-800.webp 800w, img/entrada.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/entrada.jpg" alt="Entrada e recepção" loading="lazy"></picture><figcaption>Ambiente para te receber</figcaption></figure>
+        <figure class="cartao"><picture><source type="image/webp" srcset="img/interior-amplo-800.webp 800w, img/interior-amplo.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/interior-amplo.jpg" alt="Ambiente interno" loading="lazy"></picture><figcaption>Ambiente interno</figcaption></figure>
+        <figure class="cartao"><picture><source type="image/webp" srcset="img/interior-recepcao-800.webp 800w, img/interior-recepcao.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/interior-recepcao.jpg" alt="Ambiente interno" loading="lazy"></picture><figcaption>Ambiente interno</figcaption></figure>
+        <figure class="cartao"><picture><source type="image/webp" srcset="img/cadeira-espelhos-800.webp 800w, img/cadeira-espelhos.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/cadeira-espelhos.jpg" alt="Espaço de trabalho" loading="lazy"></picture><figcaption>Espaço de trabalho</figcaption></figure>
+        <figure class="cartao"><picture><source type="image/webp" srcset="img/bancada-800.webp 800w, img/bancada.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/bancada.jpg" alt="Espaço de trabalho" loading="lazy"></picture><figcaption>Espaço de trabalho</figcaption></figure>
+        <figure class="cartao"><picture><source type="image/webp" srcset="img/sala-mezanino-800.webp 800w, img/sala-mezanino.webp 1600w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/sala-mezanino.jpg" alt="Espaço de trabalho" loading="lazy"></picture><figcaption>Espaço de trabalho</figcaption></figure>
+        <figure class="cartao"><picture><source type="image/webp" srcset="img/lavatorio-800.webp 800w, img/lavatorio.webp 1300w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/lavatorio.jpg" alt="Lavatório" loading="lazy"></picture><figcaption>Lavatório</figcaption></figure>
       </div>
     </div>
   </div>
@@ -586,7 +588,7 @@ $$('[data-rv],[data-wipe],[data-suave],.mask').forEach(function(e){io.observe(e)
 var foco=$('#foco'),fimg={},atual=null;
 $$('.item').forEach(function(it){
   var src=it.getAttribute('data-img');
-  var im=document.createElement('img');im.src=src;foco.appendChild(im);fimg[src]=im;
+  var im=document.createElement('img');im.decoding='async';foco.appendChild(im);fimg[src]=im;it.addEventListener('mouseenter',function(){if(!im.src)im.src=src},{once:true});
   it.addEventListener('mouseenter',function(){atual=src;Object.keys(fimg).forEach(function(k){fimg[k].classList.toggle('on',k===src)});foco.style.opacity=1;foco.style.transform='scale(1)'});
   it.addEventListener('mouseleave',function(){atual=null;foco.style.opacity=0;foco.style.transform='scale(.94)'});
   it.addEventListener('click',function(){var ja=it.classList.contains('aberto');$$('.item').forEach(function(o){o.classList.remove('aberto')});if(!ja)it.classList.add('aberto')});
