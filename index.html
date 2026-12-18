@@ -331,6 +331,12 @@ html,body{overflow-x:clip}
   .res:nth-child(7){grid-column:span 2;margin-top:0}
   .eq-in{grid-template-columns:1fr}
 }
+
+/* entrada suave da foto da equipe */
+.eq-foto{overflow:hidden}
+.eq-foto .corte{height:100%}
+.eq-foto img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);filter:blur(14px);transition:opacity 1.8s ease,transform 2.4s var(--ease),filter 1.8s ease}
+.eq-foto.on img{opacity:1;transform:scale(1);filter:blur(0)}
 </style>
 </head>
 <body>
@@ -461,13 +467,13 @@ html,body{overflow-x:clip}
       </div>
       <p data-rv style="--d:.2s">Cortes, cores e mechas feitos aqui. Cada resultado pensado para valorizar quem você é.</p>
     </div>
-    <div class="res-grade"><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><img src="img/res-iluminado.jpg" alt="Iluminado — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Iluminado</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><img src="img/res-acobreado.jpg" alt="Coloração cobre — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Coloração cobre</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><img src="img/res-caramelo.jpg" alt="Mechas caramelo — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Mechas caramelo</figcaption></figure><figure class="res" data-rv style="--d:0.24s"><div class="res-im"><img src="img/res-corte-bob.jpg" alt="Corte — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Corte</figcaption></figure><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><img src="img/res-loiro.jpg" alt="Loiro — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Loiro</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><img src="img/res-ondas-mel.jpg" alt="Mechas mel — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Mechas mel</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><img src="img/res-morena-iluminada.jpg" alt="Morena iluminada — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Morena iluminada</figcaption></figure></div>
+    <div class="res-grade"><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><img src="img/res-iluminado.jpg" alt="Iluminado — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Iluminado</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><img src="img/res-acobreado.jpg" alt="Ruivo — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Ruivo</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><img src="img/res-caramelo.jpg" alt="Mechas caramelo — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Mechas caramelo</figcaption></figure><figure class="res" data-rv style="--d:0.24s"><div class="res-im"><img src="img/res-corte-bob.jpg" alt="Corte — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Corte</figcaption></figure><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><img src="img/res-loiro.jpg" alt="Loiro — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Loiro</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><img src="img/res-ondas-mel.jpg" alt="Mechas mel — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Mechas mel</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><img src="img/res-morena-iluminada.jpg" alt="Morena iluminada — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Morena iluminada</figcaption></figure></div>
   </div>
 </section>
 
 <section class="equipe" id="equipe">
   <div class="wrap eq-in">
-    <figure class="eq-foto quadro" data-wipe><div class="corte"><img src="img/equipe.jpg" alt="Equipe Poletto Experience" loading="lazy" width="1400" height="1400"></div></figure>
+    <figure class="eq-foto" data-suave><div class="corte"><img src="img/equipe.jpg" alt="Equipe Poletto Experience" loading="lazy" width="1400" height="1400"></div></figure>
     <div class="eq-txt">
       <span class="rotulo" data-rv>Nossa equipe</span>
       <h2 class="titulo" data-rv style="--d:.1s">Pessoas que fazem <em>a experiência.</em></h2>
@@ -574,7 +580,7 @@ cx.parentNode&&(function(){var dentro=false;ws.forEach(function(w){if(w.classNam
 
 /* observador */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.16,rootMargin:'0px 0px -6% 0px'});
-$$('[data-rv],[data-wipe],.mask').forEach(function(e){io.observe(e)});
+$$('[data-rv],[data-wipe],[data-suave],.mask').forEach(function(e){io.observe(e)});
 
 /* serviços: imagem flutuante + acordeão */
 var foco=$('#foco'),fimg={},atual=null;
