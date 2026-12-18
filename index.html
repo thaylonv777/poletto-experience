@@ -102,7 +102,7 @@ nav .btn{padding:11px 22px}
 .hero-img img{filter:saturate(.75) brightness(.9)}
 .hero .conteudo{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(44px,7vh,84px)}
 .hero .tag{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;font-weight:400;opacity:.92}
-.hero .tag:before{content:"";width:34px;height:1px;background:currentColor}
+.hero .tag:before{display:none}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.4vw,96px);line-height:1.04;letter-spacing:.005em;margin:20px 0 18px;max-width:13ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .hero h1 em{font-style:italic;color:var(--greige)}
 .hero p{max-width:470px;font-size:clamp(14.5px,1.4vw,17px);font-weight:300;opacity:.92}
@@ -121,13 +121,13 @@ nav .btn{padding:11px 22px}
 /* ---------- manifesto ---------- */
 .manifesto{padding:clamp(90px,14vw,190px) 0}
 .rotulo{display:inline-flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.42em;text-transform:uppercase;font-weight:400;color:var(--ink);opacity:.62}
-.rotulo:before{content:"";width:34px;height:1px;background:currentColor}
+.rotulo:before{display:none}
 .manifesto .texto{margin-top:34px;font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.3vw,56px);line-height:1.22;letter-spacing:.002em;max-width:1080px}
 .manifesto .texto .w{color:rgba(18,18,18,.16);transition:color .45s ease}
 .manifesto .texto .w.on{color:var(--ink)}
 .manifesto .texto .w.destaque.on{font-style:italic;color:var(--grey)}
 .manifesto .assina{margin-top:44px;display:flex;align-items:center;gap:18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;opacity:.6}
-.manifesto .assina i{width:52px;height:1px;background:var(--ink)}
+.manifesto .assina i{display:none}
 
 /* ---------- pilares ---------- */
 .pilares{border-block:1px solid var(--line)}
@@ -379,7 +379,7 @@ html,body{overflow-x:clip}
     <span class="tag mask"><span>Beleza · Bem-estar · Exclusividade</span></span>
     <h1><span class="mask" style="--d:.1s"><span>Mais do que um salão.</span></span>
         <span class="mask" style="--d:.25s"><span><em>Uma experiência.</em></span></span></h1>
-    <p data-rv style="--d:.55s">Cuidado, bem-estar e valorização pessoal em cada atendimento — num espaço pensado para você se sentir especial desde o primeiro contato.</p>
+    <p data-rv style="--d:.55s">Cuidado, bem-estar e valorização pessoal em cada atendimento, num espaço pensado para você se sentir especial desde o primeiro contato.</p>
     <div class="acoes" data-rv style="--d:.7s">
       <a class="btn claro" href="#agendar"><span>Agendar horário</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
       <a class="link-sutil" href="#espaco">Conhecer o espaço</a>
@@ -393,16 +393,16 @@ html,body{overflow-x:clip}
 <section class="manifesto" id="manifesto">
   <div class="wrap">
     <span class="rotulo" data-rv>A marca</span>
-    <p class="texto" id="palavras" data-frase="Mais do que um salão de beleza, o Poletto Experience nasce para transformar *cada atendimento* em um momento de cuidado, bem-estar e valorização pessoal — com *acolhimento, confiança e sofisticação* em cada detalhe."></p>
+    <p class="texto" id="palavras" data-frase="Mais do que um salão de beleza, o Poletto Experience nasce para transformar *cada atendimento* em um momento de cuidado, bem-estar e valorização pessoal, com *acolhimento, confiança e sofisticação* em cada detalhe."></p>
     <div class="assina" data-rv><i></i><span>Poletto Experience</span></div>
   </div>
 </section>
 
 <section class="pilares">
   <div class="grade">
-    <div class="pilar" data-rv><span class="num">— 01</span><h3>Acolhimento</h3><p>Um ambiente onde você se sente especial desde o primeiro contato.</p></div>
-    <div class="pilar" data-rv style="--d:.12s"><span class="num">— 02</span><h3>Confiança</h3><p>Profissionais dedicados à excelência, atentos a cada detalhe do seu momento.</p></div>
-    <div class="pilar" data-rv style="--d:.24s"><span class="num">— 03</span><h3>Sofisticação</h3><p>Estética limpa e atemporal, para quem valoriza qualidade e atendimento diferenciado.</p></div>
+    <div class="pilar" data-rv><span class="num">01</span><h3>Acolhimento</h3><p>Um ambiente onde você se sente especial desde o primeiro contato.</p></div>
+    <div class="pilar" data-rv style="--d:.12s"><span class="num">02</span><h3>Confiança</h3><p>Profissionais dedicados à excelência, atentos a cada detalhe do seu momento.</p></div>
+    <div class="pilar" data-rv style="--d:.24s"><span class="num">03</span><h3>Sofisticação</h3><p>Estética limpa e atemporal, para quem valoriza qualidade e atendimento diferenciado.</p></div>
   </div>
 </section>
 
@@ -437,7 +437,7 @@ html,body{overflow-x:clip}
       <div class="item" data-img="img/res-corte-bob.webp">
         <span class="idx">01</span><h3>Cortes &amp; Styling</h3>
         <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
-        <p class="desc">Cortes femininos e masculinos, escova, penteados e finalização — com olhar técnico e personalizado para o seu estilo.</p>
+        <p class="desc">Cortes femininos e masculinos, escova, penteados e finalização, com olhar técnico e personalizado para o seu estilo.</p>
       </div>
       <div class="item" data-img="img/res-acobreado.webp">
         <span class="idx">02</span><h3>Coloração &amp; Mechas</h3>
@@ -447,7 +447,7 @@ html,body{overflow-x:clip}
       <div class="item" data-img="img/res-ondas-mel.webp">
         <span class="idx">03</span><h3>Tratamentos Capilares</h3>
         <span class="mais">Detalhes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
-        <p class="desc">Terapias capilares, reconstrução, hidratação profunda e alisamentos — protocolos sob medida para cada tipo de cabelo.</p>
+        <p class="desc">Terapias capilares, reconstrução, hidratação profunda e alisamentos. Protocolos sob medida para cada tipo de cabelo.</p>
       </div>
       <div class="item" data-img="img/res-iluminado.webp">
         <span class="idx">04</span><h3>Experiência Poletto</h3>
@@ -469,7 +469,7 @@ html,body{overflow-x:clip}
       </div>
       <p data-rv style="--d:.2s">Cortes, cores e mechas feitos aqui. Cada resultado pensado para valorizar quem você é.</p>
     </div>
-    <div class="res-grade"><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-iluminado-800.webp 800w, img/res-iluminado.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-iluminado.jpg" alt="Iluminado — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Iluminado</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-acobreado-800.webp 800w, img/res-acobreado.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-acobreado.jpg" alt="Ruivo — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Ruivo</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-caramelo-800.webp 800w, img/res-caramelo.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-caramelo.jpg" alt="Mechas caramelo — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Mechas caramelo</figcaption></figure><figure class="res" data-rv style="--d:0.24s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-corte-bob-800.webp 800w, img/res-corte-bob.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-corte-bob.jpg" alt="Corte — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Corte</figcaption></figure><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-loiro-800.webp 800w, img/res-loiro.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-loiro.jpg" alt="Loiro — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Loiro</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-ondas-mel-800.webp 800w, img/res-ondas-mel.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-ondas-mel.jpg" alt="Mechas mel — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Mechas mel</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-morena-iluminada-800.webp 800w, img/res-morena-iluminada.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-morena-iluminada.jpg" alt="Morena iluminada — Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Morena iluminada</figcaption></figure></div>
+    <div class="res-grade"><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-iluminado-800.webp 800w, img/res-iluminado.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-iluminado.jpg" alt="Iluminado | Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Iluminado</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-acobreado-800.webp 800w, img/res-acobreado.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-acobreado.jpg" alt="Ruivo | Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Ruivo</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-caramelo-800.webp 800w, img/res-caramelo.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-caramelo.jpg" alt="Mechas caramelo | Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Mechas caramelo</figcaption></figure><figure class="res" data-rv style="--d:0.24s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-corte-bob-800.webp 800w, img/res-corte-bob.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-corte-bob.jpg" alt="Corte | Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Corte</figcaption></figure><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-loiro-800.webp 800w, img/res-loiro.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-loiro.jpg" alt="Loiro | Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Loiro</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-ondas-mel-800.webp 800w, img/res-ondas-mel.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-ondas-mel.jpg" alt="Mechas mel | Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Mechas mel</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><picture><source type="image/webp" srcset="img/res-morena-iluminada-800.webp 800w, img/res-morena-iluminada.webp 1050w" sizes="(max-width:900px) 100vw, 50vw"><img decoding="async" src="img/res-morena-iluminada.jpg" alt="Morena iluminada | Poletto Experience" loading="lazy" width="1050" height="1400"></picture></div><figcaption>Morena iluminada</figcaption></figure></div>
   </div>
 </section>
 
