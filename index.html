@@ -304,6 +304,33 @@ html,body{overflow-x:clip}
 .hero .conteudo h1,.hero .conteudo .tag{text-shadow:0 6px 40px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.3)}
 .hero .conteudo p{text-shadow:0 2px 18px rgba(0,0,0,.6)}
 @media(max-width:900px){.hero:before{background-position:50% 60%}}
+
+/* resultados */
+.resultados{padding:clamp(90px,13vw,170px) 0 clamp(60px,8vw,110px)}
+.resultados .topo{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,76px)}
+.resultados .topo p{max-width:360px;font-size:15px;color:#55524E}
+.res-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
+.res:nth-child(4n+2),.res:nth-child(4n+4){margin-top:clamp(30px,5vw,70px)}
+.res-im{aspect-ratio:3/4;overflow:hidden;background:var(--ivory-2)}
+.res-im img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s var(--ease),filter .8s;filter:saturate(.92)}
+.res:hover .res-im img{transform:scale(1.001);filter:saturate(1.05)}
+.res figcaption{margin-top:12px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#7A766F}
+.res:nth-child(7){grid-column:span 2}
+.res:nth-child(7) .res-im{aspect-ratio:3/2}
+.res:nth-child(7) .res-im img{object-position:50% 30%}
+/* equipe */
+.equipe{background:var(--ivory-2);padding:clamp(80px,11vw,150px) 0}
+.eq-in{display:grid;grid-template-columns:6fr 5fr;gap:clamp(30px,6vw,96px);align-items:center}
+.eq-foto{aspect-ratio:1/1}
+.eq-foto img{object-position:50% 40%}
+.eq-txt p{margin:24px 0 34px;max-width:420px;font-size:15.5px;color:#55524E}
+@media(max-width:900px){
+  .res-grade{grid-template-columns:repeat(2,1fr)}
+  .res:nth-child(4n+2),.res:nth-child(4n+4){margin-top:0}
+  .res:nth-child(2n){margin-top:36px}
+  .res:nth-child(7){grid-column:span 2;margin-top:0}
+  .eq-in{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -327,6 +354,7 @@ html,body{overflow-x:clip}
       <a href="#manifesto">A Marca</a>
       <a href="#espaco">O Espaço</a>
       <a href="#servicos">Serviços</a>
+      <a href="#resultados">Resultados</a>
       <a href="#agendar">Contato</a>
     </div>
     <a class="btn" href="#agendar"><span>Agendar</span></a>
@@ -422,6 +450,32 @@ html,body{overflow-x:clip}
   </div>
 </section>
 <div id="foco" aria-hidden="true"></div>
+
+
+<section class="resultados" id="resultados">
+  <div class="wrap">
+    <div class="topo">
+      <div>
+        <span class="rotulo" data-rv>Resultados</span>
+        <h2 class="titulo" data-rv style="--d:.1s">A assinatura <em>Poletto.</em></h2>
+      </div>
+      <p data-rv style="--d:.2s">Cortes, cores e mechas feitos aqui. Cada resultado pensado para valorizar quem você é.</p>
+    </div>
+    <div class="res-grade"><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><img src="img/res-iluminado.jpg" alt="Iluminado — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Iluminado</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><img src="img/res-acobreado.jpg" alt="Coloração cobre — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Coloração cobre</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><img src="img/res-caramelo.jpg" alt="Mechas caramelo — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Mechas caramelo</figcaption></figure><figure class="res" data-rv style="--d:0.24s"><div class="res-im"><img src="img/res-corte-bob.jpg" alt="Corte — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Corte</figcaption></figure><figure class="res" data-rv style="--d:0.00s"><div class="res-im"><img src="img/res-loiro.jpg" alt="Loiro — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Loiro</figcaption></figure><figure class="res" data-rv style="--d:0.08s"><div class="res-im"><img src="img/res-ondas-mel.jpg" alt="Mechas mel — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Mechas mel</figcaption></figure><figure class="res" data-rv style="--d:0.16s"><div class="res-im"><img src="img/res-morena-iluminada.jpg" alt="Morena iluminada — Poletto Experience" loading="lazy" width="1050" height="1400"></div><figcaption>Morena iluminada</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="equipe" id="equipe">
+  <div class="wrap eq-in">
+    <figure class="eq-foto quadro" data-wipe><div class="corte"><img src="img/equipe.jpg" alt="Equipe Poletto Experience" loading="lazy" width="1400" height="1400"></div></figure>
+    <div class="eq-txt">
+      <span class="rotulo" data-rv>Nossa equipe</span>
+      <h2 class="titulo" data-rv style="--d:.1s">Pessoas que fazem <em>a experiência.</em></h2>
+      <p data-rv style="--d:.2s">Profissionais dedicados à excelência, em constante atualização, para cuidar de você com técnica, sensibilidade e atenção a cada detalhe.</p>
+      <div data-rv style="--d:.3s"><a class="btn" href="#agendar"><span>Agendar com a equipe</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+    </div>
+  </div>
+</section>
 
 <section class="galeria">
   <div class="wrap cab">
